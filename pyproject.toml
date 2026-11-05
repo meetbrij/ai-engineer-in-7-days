@@ -1,0 +1,26 @@
+[project]
+name = "ai-engineer-in-7-days"
+version = "0.1.0"
+description = "A 7-day, script-first sprint from Python to production AI engineering"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W = pycodestyle (PEP 8), F = pyflakes (bugs), I = import sorting,
+# N = PEP 8 naming, UP = modern syntax, B = common bug patterns
+select = ["E", "W", "F", "I", "N", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Exercise files are scripts with sequential demos, not modules.
+"**/ex*.py" = ["E402"]
