@@ -14,6 +14,8 @@ dev = [
 
 [tool.ruff]
 line-length = 88
+# README snippets are docs (some deliberately messy); playground is scratch space.
+extend-exclude = ["*.md", "playground"]
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -21,6 +23,7 @@ target-version = "py312"
 # N = PEP 8 naming, UP = modern syntax, B = common bug patterns
 select = ["E", "W", "F", "I", "N", "UP", "B"]
 
-[tool.ruff.lint.per-file-ignores]
-# Exercise files are scripts with sequential demos, not modules.
-"**/ex*.py" = ["E402"]
+[tool.pytest.ini_options]
+# Practice and solution files share names and contain their own tests.
+python_files = ["test_*.py", "p[0-9][0-9]_*.py"]
+addopts = "--import-mode=importlib"

@@ -4,64 +4,50 @@ My self-study sprint from Python fundamentals to a production-style AI
 service: APIs, LLMs, agents, RAG, MCP, evaluation and cloud deployment.
 The day-by-day plan is in [ROADMAP.md](ROADMAP.md).
 
-No notebooks. Everything is plain `.py` files run from the terminal or
-VS Code, managed with [uv](https://docs.astral.sh/uv/).
+No notebooks. Everything is plain `.py` files run with
+[uv](https://docs.astral.sh/uv/).
 
-## How every exercise file works
+## How each day works
 
-Each `exNN_*.py` file has two parts:
+Every day has the same three parts:
 
-| Part | What it is | What you do |
-|------|------------|-------------|
-| **PART 1 — LEARN** | Working sample code with comments explaining each concept | Read it, run it, change values, break it on purpose |
-| **PART 2 — PRACTICE** | Tasks marked `TODO` using the same concepts | Replace each `None` with your own code, re-run until every check says `PASS` |
+| Part | Where | What you do |
+|------|-------|-------------|
+| **Learn** | `dayN_*/README.md` | Read the theory. Copy the *Try it* snippets into `playground/scratch.py`, predict the output, run it, then open the *Output* fold to check. |
+| **Practice** | `dayN_*/practice/` | Each file is one small problem: instructions, a function to fill in, and tests. Run its tests until they pass. |
+| **Solutions** | `dayN_*/solutions/` | Worked answers with comments. Look after a real attempt. |
 
-Running a file prints the Part 1 demo output, then a scorecard for Part 2:
-
-```text
-[PASS] P1 - monthly_salary is an int
-[TODO] P2 - not attempted yet
-[FAIL] P3 - expected 'USD 1,250.50', got 'USD 1250.5'
+```bash
+uv run playground/scratch.py                                  # run a snippet
+uv run pytest day1_python_core/practice/p04_fizz_buzz.py      # test one problem
+uv run pytest day1_python_core/practice                       # test the whole day
 ```
 
-Theory lives in each folder's `README.md`. Read it first, then open the
-exercise files in order.
+`playground/` is git-ignored, so it's yours to scribble in.
 
 ## Quick start
 
 ```bash
-# 1. Install uv (once per machine) - details in day1_python_core/01_basics/README.md
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. From the repo root, create the virtual environment and install dev tools
-uv sync
-
-# 3. Run an exercise
-uv run day1_python_core/01_basics/ex01_variables_and_data_types.py
-
-# 4. Lint and format
-uv run ruff check .
-uv run ruff format .
+curl -LsSf https://astral.sh/uv/install.sh | sh    # install uv (once)
+uv sync                                            # create .venv with ruff + pytest
+mkdir -p playground
 ```
 
-> On a fresh clone, `ruff check .` reports ~14 issues in
-> `day1_python_core/01_basics/ex03_input_fstrings_comments_pep8.py`. That's
-> deliberate: practice task P9 is a messy block for you to clean up.
+Then open [day1_python_core/README.md](day1_python_core/README.md).
 
 ## Layout
 
 ```text
 ai-engineer-in-7-days/
 ├── README.md
-├── ROADMAP.md              <- the 7-day plan
-├── pyproject.toml          <- dependencies + ruff settings
-├── vscode-settings/        <- copy into .vscode/ (see Day 1 Topic 1)
+├── ROADMAP.md                 <- the 7-day plan
+├── pyproject.toml             <- dependencies, ruff and pytest settings
+├── vscode-settings/           <- copy into .vscode/ (see Day 1, section 1)
+├── playground/                <- your scratch files (git-ignored)
 ├── day1_python_core/
-│   ├── 01_basics/
-│   ├── 02_control_flow/
-│   ├── 03_data_structures/
-│   ├── 04_functions/       <- next
-│   └── 05_classes/
+│   ├── README.md              <- all of Day 1's theory
+│   ├── practice/              <- p01_*.py ... p22_*.py
+│   └── solutions/             <- same files, solved
 ├── day2_working_with_data/
 ├── day3_apis_and_services/
 ├── day4_llms_and_prompting/
@@ -72,10 +58,10 @@ ai-engineer-in-7-days/
 
 ## Progress
 
-- [ ] **Day 1 — Python Core:** basics ✅ · control flow ✅ · data structures ✅ · functions · classes
-- [ ] **Day 2 — Working with Data** + Portfolio Analytics CLI
-- [ ] **Day 3 — APIs & Services** + Market Snapshot API
-- [ ] **Day 4 — LLMs & Prompting** + Advisor Copilot
+- [ ] **Day 1 — Python Core:** 22 LeetCode-style problems
+- [ ] **Day 2 — Working with Data** + Order Analytics CLI
+- [ ] **Day 3 — APIs & Services** + Trip Planner API
+- [ ] **Day 4 — LLMs & Prompting** + Support Ticket Copilot
 - [ ] **Day 5 — Agents** + Research & Report Agent
 - [ ] **Day 6 — RAG & MCP** + Knowledge Assistant
-- [ ] **Day 7 — Production & Cloud** + Portfolio Insights Assistant capstone
+- [ ] **Day 7 — Production & Cloud** + Store Operations Assistant capstone

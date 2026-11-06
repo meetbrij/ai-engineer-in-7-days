@@ -8,23 +8,34 @@ working fluency across the stack; depth comes from building more.
 **Principles**
 
 - Scripts only, run with `uv run`. No notebooks.
-- Learn by doing: every topic has a teach-then-practice exercise file.
+- One README per day holds all the theory, with short snippets to copy into
+  `playground/` and run.
+- Practice is small standalone files (problem + tests, run with pytest), with
+  worked answers in each day's `solutions/` folder. Day 1 practice is
+  LeetCode-style; from Day 2 it's practical engineering tasks.
 - Each day's build reuses earlier code, so the week adds up to one system.
 - Tooling (uv, ruff, pytest, `.env`) is picked up as we go, not taught as
   separate topics.
-- Examples use wealth-management and trading data throughout.
+- Examples deliberately mix domains (e-commerce, banking, logistics, SaaS,
+  support) so the skills stay general.
 
 ---
 
 ## Day 1 — Python Core
 
-| # | Topic | Key ideas |
-|---|-------|-----------|
-| 1 | Basics | uv setup, types, casting, operators, input, f-strings, PEP 8 with ruff |
-| 2 | Control flow | `if` / `match`, loops, `enumerate` / `zip`, break / continue, loop-else, classic patterns |
-| 3 | Data structures | strings, list, tuple, set, dict, comprehensions, `sorted(key=)`, nested JSON-like data |
-| 4 | Functions | parameters, `*args` / `**kwargs`, scope, lambda, type hints, docstrings, generators |
-| 5 | Classes | classes, inheritance, dunder methods, `@property`, dataclasses, `Protocol` |
+Written for someone who already programs (with JavaScript comparisons).
+
+| Area | Key ideas |
+|------|-----------|
+| Basics | uv setup, types, casting, truthiness, operators, strings, f-strings, input, PEP 8 with ruff |
+| Functions | parameters, defaults, keyword-only, `*args` / `**kwargs`, return values, scope (LEGB), lambda, type hints, docstrings |
+| Control flow | `if` / `elif` / `else`, `match`, loops, `range`, `enumerate` / `zip`, break / continue / pass, loop-else, classic patterns |
+| Data structures | list, tuple, set, dict, counting and grouping, comprehensions, `sorted(key=)`, nested JSON-like data |
+| Functions, part 2 | closures, `nonlocal`, generators, map / filter |
+| Classes | classes, inheritance, dunder methods, `@property`, dataclasses |
+
+**Practice:** 22 LeetCode-style problems (FizzBuzz, Two Sum, Valid
+Parentheses, Min Stack, LRU Cache, ...).
 
 ## Day 2 — Working with Data
 
@@ -33,11 +44,11 @@ working fluency across the stack; depth comes from building more.
 | 1 | Errors & logging | try / except / else / finally, custom exceptions, validation, `logging` |
 | 2 | Files & formats | `pathlib`, `with`, CSV, JSON, `datetime`, `collections` (Counter, defaultdict) |
 | 3 | pandas | DataFrame basics, filter, groupby, merge, missing values, export, one summary chart |
-| 4 | Testing | pytest basics, fixtures, testing your own functions |
+| 4 | Testing | writing your own tests, fixtures, parametrize, mocking |
 
-**Build: Portfolio Analytics CLI.** Load a messy trades CSV, clean it,
-compute P&L, top holdings and sector exposure, log and skip bad rows, and
-write JSON and CSV reports. Covered by pytest tests.
+**Build: Order Analytics CLI.** Load a messy e-commerce orders CSV, clean it,
+compute revenue, top products and category breakdowns, log and skip bad
+rows, and write JSON and CSV reports. Covered by pytest tests.
 
 ## Day 3 — APIs & Services
 
@@ -48,9 +59,10 @@ write JSON and CSV reports. Covered by pytest tests.
 | 3 | Async | `async` / `await`, `asyncio.gather`, `TaskGroup`, when it helps |
 | 4 | FastAPI | routes, request / response models, OpenAPI docs, testing with `TestClient` |
 
-**Build: Market Snapshot API.** Call two free public APIs (e.g. FX rates and
-a market or news feed) concurrently, validate both with Pydantic, merge them
-and serve the result from a FastAPI endpoint, with tests.
+**Build: Trip Planner API.** Call free public APIs for a destination
+(e.g. weather forecast, exchange rate, country facts) concurrently, validate
+each with Pydantic, merge them and serve the result from a FastAPI endpoint,
+with tests.
 
 ## Day 4 — LLMs & Prompting
 
@@ -62,9 +74,10 @@ and serve the result from a FastAPI endpoint, with tests.
 | 4 | Prompt evaluation | small test sets, comparing prompt versions, prompt injection basics |
 | 5 | Chat UI | Streamlit chat components and session state |
 
-**Build: Advisor Copilot (v1).** A Streamlit chat app that streams answers,
-keeps history, shows token cost, extracts structured client requests into
-validated JSON and handles API failures cleanly.
+**Build: Support Ticket Copilot.** A Streamlit chat app that streams answers,
+keeps history, shows token cost, turns free-text support tickets into
+validated JSON (category, priority, entities) and handles API failures
+cleanly.
 
 ## Day 5 — Agents
 
@@ -77,7 +90,7 @@ validated JSON and handles API failures cleanly.
 | 5 | Framework landscape | rebuild one small flow in a second framework (e.g. OpenAI Agents SDK or CrewAI) and compare |
 
 **Build: Research & Report Agent.** A LangGraph supervisor with an analyst
-agent (calls the Day 2 analytics code as a tool), a reviewer and a writer,
+agent (calls the Day 2 order analytics code as a tool), a reviewer and a writer,
 with a human approval step before the report is final.
 
 ## Day 6 — RAG & MCP
@@ -89,9 +102,9 @@ with a human approval step before the report is final.
 | 3 | Agentic RAG | retriever as a tool, mixing retrieval with data and API tools |
 | 4 | MCP | build a Python MCP server (tools, resources), connect an agent as client |
 
-**Build: Knowledge Assistant.** Index a handful of policy and product
-documents, answer with citations, and expose the analytics tools through an
-MCP server the agent uses.
+**Build: Knowledge Assistant.** Index a handful of product manuals and
+policy documents, answer with citations, and expose the order analytics
+tools through an MCP server the agent uses.
 
 ## Day 7 — Production & Cloud
 
@@ -103,8 +116,10 @@ MCP server the agent uses.
 | 4 | Ship it | Dockerfile, health checks, environment config, GitHub Actions CI |
 | 5 | Cloud | deploy on one managed AI platform (Azure AI Foundry or AWS Bedrock), using its model hosting, search and evals |
 
-**Capstone: Portfolio Insights Assistant.** Combine the week into one
-containerized service: FastAPI + agent + RAG + MCP tools, with an eval
+**Capstone: Store Operations Assistant.** Combine the week into one
+containerized service for an online store: answer product and policy
+questions (RAG), look up orders and stock (MCP tools), draft refunds that
+need human approval (agent + interrupts). FastAPI + agent + RAG + MCP, with an eval
 suite, tracing, guardrails and a cloud deployment. Written up in the repo
 README with an architecture diagram, design decisions and eval results.
 

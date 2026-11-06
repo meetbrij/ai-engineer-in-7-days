@@ -13,6 +13,9 @@ __pycache__/
 .env.*
 !.env.example
 
+# Personal scratch space for README snippets
+playground/
+
 # Generated outputs
 output/
 *.log
