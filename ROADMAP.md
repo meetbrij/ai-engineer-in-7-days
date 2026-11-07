@@ -39,16 +39,24 @@ Parentheses, Min Stack, LRU Cache, ...).
 
 ## Day 2 — Working with Data
 
-| # | Topic | Key ideas |
-|---|-------|-----------|
-| 1 | Errors & logging | try / except / else / finally, custom exceptions, validation, `logging` |
-| 2 | Files & formats | `pathlib`, `with`, CSV, JSON, `datetime`, `collections` (Counter, defaultdict) |
-| 3 | pandas | DataFrame basics, filter, groupby, merge, missing values, export, one summary chart |
-| 4 | Testing | writing your own tests, fixtures, parametrize, mocking |
+| Area | Key ideas |
+|------|-----------|
+| Errors | try / except / else / finally, custom exception hierarchies, `raise ... from`, collecting validation errors |
+| Logging | levels, `getLogger(__name__)`, configure once in `main()`, file handlers |
+| Modules and CLIs | modules, packages, `__name__ == "__main__"`, `python -m`, argparse, exit codes |
+| Standard library | `datetime` and time zones, `collections`, `itertools` |
+| Files and formats | `pathlib`, `with`, CSV, JSON, JSON Lines |
+| pandas | load, select, clean, group, merge, pivot, export (pandas 3) |
+| Charts | matplotlib bar charts saved to files |
+| Testing | parametrize, fixtures, `tmp_path`, `caplog`, `monkeypatch`, `Mock` |
 
-**Build: Order Analytics CLI.** Load a messy e-commerce orders CSV, clean it,
-compute revenue, top products and category breakdowns, log and skip bad
-rows, and write JSON and CSV reports. Covered by pytest tests.
+**Practice:** 11 practical tasks (parse money, validate a sign-up, flatten
+API JSON, clean a CRM export, pandas reports, write the tests yourself).
+
+**Project: Order Analytics CLI.** Clean a messy e-commerce orders export,
+reject and log bad rows, join product and customer data, compute revenue,
+profit, top products, category and monthly breakdowns, and write JSON, CSV
+and a chart. Comes with a 33-test acceptance suite.
 
 ## Day 3 — APIs & Services
 

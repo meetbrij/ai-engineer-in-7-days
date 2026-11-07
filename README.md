@@ -16,6 +16,7 @@ Every day has the same three parts:
 | **Learn** | `dayN_*/README.md` | Read the theory. Copy the *Try it* snippets into `playground/scratch.py`, predict the output, run it, then open the *Output* fold to check. |
 | **Practice** | `dayN_*/practice/` | Each file is one small problem: instructions, a function to fill in, and tests. Run its tests until they pass. |
 | **Solutions** | `dayN_*/solutions/` | Worked answers with comments. Look after a real attempt. |
+| **Project** (from Day 2) | `dayN_*/project/` | A bigger end-of-day program: stubs + an acceptance test suite. |
 
 ```bash
 uv run playground/scratch.py                                  # run a snippet
@@ -49,6 +50,11 @@ ai-engineer-in-7-days/
 │   ├── practice/              <- p01_*.py ... p22_*.py
 │   └── solutions/             <- same files, solved
 ├── day2_working_with_data/
+│   ├── README.md
+│   ├── data/                  <- sample CSVs
+│   ├── practice/              <- p01_*.py ... p11_*.py
+│   ├── project/               <- Order Analytics CLI skeleton + tests
+│   └── solutions/             <- solved practice + solved project
 ├── day3_apis_and_services/
 ├── day4_llms_and_prompting/
 ├── day5_agents/
@@ -59,7 +65,7 @@ ai-engineer-in-7-days/
 ## Progress
 
 - [ ] **Day 1 — Python Core:** 22 LeetCode-style problems
-- [ ] **Day 2 — Working with Data** + Order Analytics CLI
+- [ ] **Day 2 — Working with Data:** 11 practical tasks + Order Analytics CLI project
 - [ ] **Day 3 — APIs & Services** + Trip Planner API
 - [ ] **Day 4 — LLMs & Prompting** + Support Ticket Copilot
 - [ ] **Day 5 — Agents** + Research & Report Agent

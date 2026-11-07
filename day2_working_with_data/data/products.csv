@@ -1,0 +1,13 @@
+sku,name,category,unit_cost,list_price
+SKU-101,Wireless Mouse,Electronics,9.40,18.99
+SKU-102,USB-C Hub,Electronics,21.00,39.50
+SKU-103,Noise-Cancelling Headphones,Electronics,88.00,149.00
+SKU-104,Mechanical Keyboard,Electronics,45.00,89.00
+SKU-201,Ceramic Mug,Home,3.10,9.50
+SKU-202,Desk Lamp,Home,14.00,34.00
+SKU-203,Throw Blanket,Home,12.50,29.99
+SKU-301,Running Shoes,Sports,38.00,74.00
+SKU-302,Yoga Mat,Sports,8.20,24.00
+SKU-303,Water Bottle,Sports,4.00,15.00
+SKU-401,Notebook Pack,Office,2.60,7.99
+SKU-402,Gel Pens (12),Office,3.30,11.49
