@@ -56,6 +56,10 @@ ai-engineer-in-7-days/
 │   ├── project/               <- Order Analytics CLI skeleton + tests
 │   └── solutions/             <- solved practice + solved project
 ├── day3_apis_and_services/
+│   ├── README.md
+│   ├── practice/              <- p01_*.py ... p10_*.py
+│   ├── project/               <- Trip Planner API skeleton + tests
+│   └── solutions/
 ├── day4_llms_and_prompting/
 ├── day5_agents/
 ├── day6_rag_and_mcp/
@@ -66,7 +70,7 @@ ai-engineer-in-7-days/
 
 - [ ] **Day 1 — Python Core:** 22 LeetCode-style problems
 - [ ] **Day 2 — Working with Data:** 11 practical tasks + Order Analytics CLI project
-- [ ] **Day 3 — APIs & Services** + Trip Planner API
+- [ ] **Day 3 — APIs & Services:** 10 practical tasks + Trip Planner API project
 - [ ] **Day 4 — LLMs & Prompting** + Support Ticket Copilot
 - [ ] **Day 5 — Agents** + Research & Report Agent
 - [ ] **Day 6 — RAG & MCP** + Knowledge Assistant

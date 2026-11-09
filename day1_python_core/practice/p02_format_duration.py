@@ -19,9 +19,45 @@ Run the tests:
 
 
 def format_duration(seconds: int) -> str:
-    # Write your solution here.
-    raise NotImplementedError
+    hours = seconds // 60 // 60
+    mins = seconds // 60 % 60
+    secs = seconds % 60
+    print(f"{hours}h {mins}m {secs}s")
+    return f"{hours}h {mins:02d}m {secs:02d}s"
 
+
+def format_duration_divmod(seconds: int) -> str:
+    # divmod gives (quotient, remainder) in one step.
+    hours, remainder = divmod(seconds, 3600)
+    print(f"{hours} hours {remainder} remainder")
+    minutes, secs = divmod(remainder, 60)
+    print(f"{minutes} mins {secs} secs")
+    return f"{hours}h {minutes:02d}m {secs:02d}s"
+
+
+# format_duration(9754)
+# format_duration(65)
+# format_duration(0)
+# format_duration(59)
+# format_duration(60)
+# format_duration(3599)
+# format_duration(3600)
+# format_duration(4000)
+# format_duration(90000)
+format_duration_divmod(9754)
+
+
+def calculate_seconds(time: int) -> int:
+    secs = time * 60 * 60  # if time > 1 else time * 60
+    print(f"{time} hours is {secs} seconds")
+    return secs
+
+
+# calculate_seconds(0.1) #this one is incorrect
+# calculate_seconds(1)
+# calculate_seconds(5)
+# calculate_seconds(25)
+# calculate_seconds(24)
 
 # --- Tests: don't edit below this line ---------------------------------------
 

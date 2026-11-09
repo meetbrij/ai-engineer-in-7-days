@@ -5,8 +5,12 @@ description = "A 7-day, script-first sprint from Python to production AI enginee
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi[standard]>=0.162.2",
+    "httpx>=0.28.1",
     "matplotlib>=3.11.2",
     "pandas>=3.1.1",
+    "pydantic>=2.14.3",
+    "pydantic-settings>=2.16.2",
 ]
 
 [dependency-groups]
@@ -27,12 +31,12 @@ target-version = "py312"
 select = ["E", "W", "F", "I", "N", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["order_analytics"]
+known-first-party = ["order_analytics", "trip_planner"]
 
 [tool.ruff.lint.per-file-ignores]
 # Practice stubs import what you'll need before you've used it.
-"**/practice/*.py" = ["F401"]
-"day*_*/project/order_analytics/*.py" = ["F401"]
+"**/practice/*.py" = ["F401", "F841"]
+"day*_*/project/*/*.py" = ["F401"]  # project stubs
 
 [tool.pytest.ini_options]
 # Practice and solution files share names and contain their own tests.

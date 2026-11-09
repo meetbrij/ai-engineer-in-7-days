@@ -31,8 +31,28 @@ import pytest
 def receipt_line(
     item: str, qty: int, unit_price: float, *, currency: str = "$", width: int = 32
 ) -> str:
-    # Write your solution here.
-    raise NotImplementedError
+    total = qty * unit_price
+    item_price = f"{currency}{total:,.2f}"
+    quantity = f"x{qty}"
+    # print(item_price, quantity)
+    dot_len = width - len(item) - len(item_price) - len(quantity) - 1
+    dot_len = 1 if dot_len < 1 else dot_len
+    print(dot_len)
+    print(f"{item} {quantity}{'.' * dot_len}{item_price}")
+    return f"{item} {quantity}{'.' * dot_len}{item_price}"
+
+
+def receipt_line_sample(
+    item: str, qty: int, unit_price: float, *, currency: str = "$", width: int = 32
+) -> str:
+    left = f"{item} x{qty}"
+    right = f"{currency}{qty * unit_price:,.2f}"
+    dots = max(1, width - len(left) - len(right))  # at least one dot
+    return left + "." * dots + right
+
+
+receipt_line("Headphones", 3, 1499.5)
+receipt_line("Very long product name", 1, 5, width=20)
 
 
 # --- Tests: don't edit below this line ---------------------------------------

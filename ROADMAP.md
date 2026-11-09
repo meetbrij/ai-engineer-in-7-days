@@ -60,17 +60,24 @@ and a chart. Comes with a 33-test acceptance suite.
 
 ## Day 3 — APIs & Services
 
-| # | Topic | Key ideas |
-|---|-------|-----------|
-| 1 | HTTP with httpx | methods, status codes, headers, auth, timeouts, pagination, sync and async |
-| 2 | Pydantic | models, validation, nested models, JSON in/out, `pydantic-settings` + `.env` for secrets |
-| 3 | Async | `async` / `await`, `asyncio.gather`, `TaskGroup`, when it helps |
-| 4 | FastAPI | routes, request / response models, OpenAPI docs, testing with `TestClient` |
+| Area | Key ideas |
+|------|-----------|
+| HTTP | methods, idempotency, status codes, headers, auth, REST, curl |
+| httpx | sync and async clients, params, JSON bodies, timeouts, error hierarchy, `MockTransport` for tests |
+| Reliability | retries with exponential backoff, jitter and `Retry-After`; pagination generators |
+| Secrets and config | env vars, `.env` (git-ignored), pydantic-settings, `SecretStr` |
+| Pydantic | models, constraints, validators, aliases, computed fields, JSON Schema |
+| Async | `async` / `await`, `gather`, `Semaphore`, `asyncio.timeout`, `TaskGroup` |
+| FastAPI | path / query / body params, response models, status codes, `Depends`, overrides, `TestClient` |
 
-**Build: Trip Planner API.** Call free public APIs for a destination
-(e.g. weather forecast, exchange rate, country facts) concurrently, validate
-each with Pydantic, merge them and serve the result from a FastAPI endpoint,
-with tests.
+**Practice:** 10 tasks (Retry-After parsing, a `get_json` helper, retry with
+backoff, pagination, settings, a camelCase order model, parsing JSON out of
+an LLM reply, concurrent fetching, a tickets API, dependency injection).
+
+**Project: Trip Planner API.** `GET /trips/{city}` geocodes a city, then
+concurrently fetches the weather forecast and the exchange rate from free
+public APIs, validates every response, degrades gracefully, and maps errors
+to 404 / 422 / 502. 32 offline tests.
 
 ## Day 4 — LLMs & Prompting
 

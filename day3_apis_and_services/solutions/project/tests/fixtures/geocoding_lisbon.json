@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "id": 2267057,
+      "name": "Lisbon",
+      "latitude": 38.71667,
+      "longitude": -9.13333,
+      "elevation": 45.0,
+      "feature_code": "PPLC",
+      "country_code": "PT",
+      "admin1_id": 2267056,
+      "timezone": "Europe/Lisbon",
+      "population": 517802,
+      "country_id": 2264397,
+      "country": "Portugal",
+      "admin1": "Lisbon"
+    }
+  ],
+  "generationtime_ms": 0.6
+}
