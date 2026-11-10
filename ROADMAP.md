@@ -81,18 +81,28 @@ to 404 / 422 / 502. 32 offline tests.
 
 ## Day 4 — LLMs & Prompting
 
-| # | Topic | Key ideas |
-|---|-------|-----------|
-| 1 | How LLMs work | tokens, embeddings, attention (intuition), context window, sampling, reasoning models, limits |
-| 2 | Calling LLM APIs | messages and roles, streaming, token cost, retries with backoff, provider differences |
-| 3 | Prompting & structured output | prompt anatomy, few-shot, decomposition, JSON schema output, Pydantic parsing |
-| 4 | Prompt evaluation | small test sets, comparing prompt versions, prompt injection basics |
-| 5 | Chat UI | Streamlit chat components and session state |
+| Area | Key ideas |
+|------|-----------|
+| How LLMs work | next-token prediction, tokens, context window, training stages, sampling (temperature, `top_p`, `max_tokens`), reasoning models, limits, choosing a model, cost maths |
+| Calling LLMs | chat messages and roles, the OpenAI SDK against Ollama or a cloud provider via `base_url`, `finish_reason`, stateless history, error hierarchy, retries and timeouts |
+| Streaming | Server-Sent Events, chunks and deltas, usage on the last chunk, generator wrappers |
+| Prompt engineering | prompt anatomy, delimiting input, few-shot, think-then-answer, decomposition, templates, output normalisation |
+| Structured output | JSON mode vs schema-constrained output, Pydantic → JSON Schema → Pydantic, the validate-and-repair loop |
+| Evals and safety | golden sets, comparing prompt versions, prompt injection and defence in depth |
+| Chat UI | Streamlit, `session_state`, `st.write_stream`, `AppTest` |
 
-**Build: Support Ticket Copilot.** A Streamlit chat app that streams answers,
-keeps history, shows token cost, turns free-text support tickets into
-validated JSON (category, priority, entities) and handles API failures
-cleanly.
+Snippets and tests use a **fake LLM** (the real SDK talking to a function), so
+everything runs offline and for free; one line switches to a real model.
+
+**Practice:** 10 tasks (token and cost budgeting, trimming chat history, a
+safe `ask()` wrapper, collecting a stream, model fallback, prompt templates,
+a few-shot classifier, schema extraction with repair, an eval harness, an
+injection guard).
+
+**Project: Support Ticket Copilot.** A Streamlit app with a streaming support
+chat and a ticket-triage tool that returns schema-validated JSON (with a
+repair loop), plus a sidebar showing calls, tokens and cost. Runs on Ollama or
+any OpenAI-compatible cloud model. 23 offline tests.
 
 ## Day 5 — Agents
 

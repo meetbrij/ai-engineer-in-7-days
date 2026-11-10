@@ -19,10 +19,43 @@ Run the tests:
     uv run pytest day1_python_core/practice/p09_valid_palindrome.py
 """
 
+import re
+
 
 def is_valid_palindrome(s: str) -> bool:
     # Write your solution here.
-    raise NotImplementedError
+
+    compare_s = re.sub(r"[ .,'\-:?]", "", s.lower())
+
+    reverse_s = s[::-1].lower()
+    reverse_s = re.sub(r"[ .,'\-:?]", "", reverse_s)
+    print(f"{compare_s} == {reverse_s}")
+    return compare_s == reverse_s
+
+
+def is_valid_palindrome_v2(s: str) -> bool:
+    cleaned = "".join(ch.lower() for ch in s if ch.isalnum())
+    return cleaned == cleaned[::-1]
+
+
+def is_valid_palindrome_two_pointers(s: str) -> bool:
+    """Same result with O(1) extra memory."""
+    i, j = 0, len(s) - 1
+    while i < j:
+        if not s[i].isalnum():
+            i += 1
+        elif not s[j].isalnum():
+            j -= 1
+        elif s[i].lower() != s[j].lower():
+            return False
+        else:
+            i, j = i + 1, j - 1
+    return True
+
+
+is_valid_palindrome("0P")
+is_valid_palindrome("No 'x' in 1-2-1 Nixon")
+is_valid_palindrome("Was it a car or a cat I saw?")
 
 
 # --- Tests: don't edit below this line ---------------------------------------

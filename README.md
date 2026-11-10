@@ -61,6 +61,11 @@ ai-engineer-in-7-days/
 │   ├── project/               <- Trip Planner API skeleton + tests
 │   └── solutions/
 ├── day4_llms_and_prompting/
+│   ├── README.md
+│   ├── fake_llm.py            <- offline stand-in for a model (copy to playground/)
+│   ├── practice/              <- p01_*.py ... p10_*.py
+│   ├── project/               <- Support Ticket Copilot skeleton + tests
+│   └── solutions/
 ├── day5_agents/
 ├── day6_rag_and_mcp/
 └── day7_production_and_cloud/
@@ -71,7 +76,7 @@ ai-engineer-in-7-days/
 - [ ] **Day 1 — Python Core:** 22 LeetCode-style problems
 - [ ] **Day 2 — Working with Data:** 11 practical tasks + Order Analytics CLI project
 - [ ] **Day 3 — APIs & Services:** 10 practical tasks + Trip Planner API project
-- [ ] **Day 4 — LLMs & Prompting** + Support Ticket Copilot
+- [ ] **Day 4 — LLMs & Prompting:** 10 practical tasks + Support Ticket Copilot project
 - [ ] **Day 5 — Agents** + Research & Report Agent
 - [ ] **Day 6 — RAG & MCP** + Knowledge Assistant
 - [ ] **Day 7 — Production & Cloud** + Store Operations Assistant capstone

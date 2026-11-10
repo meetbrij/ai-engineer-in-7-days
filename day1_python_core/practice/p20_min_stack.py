@@ -26,20 +26,37 @@ Run the tests:
 
 class MinStack:
     def __init__(self) -> None:
-        # Set up your instance attributes here.
-        raise NotImplementedError
+        # store a tuple in a list with 2 values
+        # 0th is the actual value pushed or appended
+        # 1th is the min value cached
+        # You are storing a pair of data as a tuple:
+        # (the actual value, the min value in the stack at that exact moment).
+        self._items: list[tuple[int, int]] = []  # (value, min so far)
 
+    # A standard stack doesn't know what its minimum value is
+    # without looking through every element (which is slow).
     def push(self, val: int) -> None:
-        raise NotImplementedError
+        # first calcuate the minimum value between current min and val
+        current_min = min(val, self._items[-1][1]) if self._items else val
 
+        # binds the minimum "snapshot" directly to the val you are appending
+        self._items.append((val, current_min))
+
+    # When you pop items later, the stack automatically "remembers"
+    # the old minimum perfectly without recalculating anything.
     def pop(self) -> None:
-        raise NotImplementedError
+        self._items.pop()
 
     def top(self) -> int:
-        raise NotImplementedError
+        # get the top most value in the stack
+        # at 0th index
+        return self._items[-1][0]
 
     def get_min(self) -> int:
-        raise NotImplementedError
+        # gets the minimum value at O(1)
+        # since the minimum is stored with the top
+        # no need to calculate the min every time
+        return self._items[-1][1]
 
 
 # --- Tests: don't edit below this line ---------------------------------------
