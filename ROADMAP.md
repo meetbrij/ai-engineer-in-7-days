@@ -117,9 +117,12 @@ any OpenAI-compatible cloud model. 23 offline tests.
 | 4 | Retrieval quality | hybrid search (keyword + vector), re-ranking, top-k, retrieval metrics (hit rate, MRR) |
 | 5 | Grounded answers | stuffing context into the prompt, citations, "not found" answers, hallucination checks |
 
-**Practice:** small retrieval exercises (chunk a text, embed and retrieve
-top-k, answer with citations). No end-of-day project: the full RAG build is
-the separate capstone project.
+**Practice:** 9 tasks (cosine top-k with NumPy, word chunking with overlap,
+structure-aware Markdown chunking, an in-memory vector index with filters and
+upserts, BM25, weighted Reciprocal Rank Fusion, retrieval metrics, batched
+and cached embeddings, grounded answers with validated citations). No
+end-of-day project: together the practice files are a retrieval pipeline,
+and the full RAG build is the separate capstone project.
 
 ## Day 6 — Agents & MCP
 
