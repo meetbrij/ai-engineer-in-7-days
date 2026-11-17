@@ -1,9 +1,10 @@
 # 7-Day Roadmap
 
 An intensive, breadth-first plan to go from Python to shipping a
-production-style AI service in one week. Each day ends with a small build
-that uses everything from that day. Expect full days. Seven days gets you
-working fluency across the stack; depth comes from building more.
+production-style AI service in one week. Each day ends with practice files,
+and most days with a small project that uses everything from that day.
+Expect full days. Seven days gets you working fluency across the stack;
+depth comes from building more.
 
 **Principles**
 
@@ -13,7 +14,9 @@ working fluency across the stack; depth comes from building more.
 - Practice is small standalone files (problem + tests, run with pytest), with
   worked answers in each day's `solutions/` folder. Day 1 practice is
   LeetCode-style; from Day 2 it's practical engineering tasks.
-- Each day's build reuses earlier code, so the week adds up to one system.
+- Days 2, 3, 4 and 6 end with a small project that reuses earlier code.
+  Days 5 and 7 are practice only: their skills go into a separate capstone
+  project (a full RAG + agents application) built alongside the course.
 - Tooling (uv, ruff, pytest, `.env`) is picked up as we go, not taught as
   separate topics.
 - Examples deliberately mix domains (e-commerce, banking, logistics, SaaS,
@@ -104,32 +107,35 @@ chat and a ticket-triage tool that returns schema-validated JSON (with a
 repair loop), plus a sidebar showing calls, tokens and cost. Runs on Ollama or
 any OpenAI-compatible cloud model. 23 offline tests.
 
-## Day 5 — Agents
+## Day 5 — RAG
+
+| # | Topic | Key ideas |
+|---|-------|-----------|
+| 1 | Embeddings | what a vector is, cosine similarity, embedding models (local and cloud), cost and dimensions |
+| 2 | Vector stores | Chroma / pgvector, indexing, metadata filters, querying |
+| 3 | Ingestion | loading documents, chunking strategies (size, overlap, structure-aware), keeping source metadata |
+| 4 | Retrieval quality | hybrid search (keyword + vector), re-ranking, top-k, retrieval metrics (hit rate, MRR) |
+| 5 | Grounded answers | stuffing context into the prompt, citations, "not found" answers, hallucination checks |
+
+**Practice:** small retrieval exercises (chunk a text, embed and retrieve
+top-k, answer with citations). No end-of-day project: the full RAG build is
+the separate capstone project.
+
+## Day 6 — Agents & MCP
 
 | # | Topic | Key ideas |
 |---|-------|-----------|
 | 1 | Tool calling | tool schemas, executing tools, feeding results back |
 | 2 | Agent loop from scratch | plain-Python ReAct loop, step limits, logging every step |
 | 3 | Agent patterns | chaining, routing, parallel, orchestrator-worker, evaluator-optimizer; when *not* to use an agent |
-| 4 | LangGraph | state, nodes, conditional edges, checkpointing, human approval (interrupts), supervisor pattern |
-| 5 | Framework landscape | rebuild one small flow in a second framework (e.g. OpenAI Agents SDK or CrewAI) and compare |
+| 4 | Agentic RAG | the Day 5 retriever as a tool, mixing retrieval with data and API tools |
+| 5 | LangGraph | state, nodes, conditional edges, checkpointing, human approval (interrupts), supervisor pattern |
+| 6 | MCP | build a Python MCP server (tools, resources), connect an agent as client |
+| 7 | Framework landscape | rebuild one small flow in a second framework (e.g. OpenAI Agents SDK or CrewAI) and compare |
 
 **Build: Research & Report Agent.** A LangGraph supervisor with an analyst
-agent (calls the Day 2 order analytics code as a tool), a reviewer and a writer,
-with a human approval step before the report is final.
-
-## Day 6 — RAG & MCP
-
-| # | Topic | Key ideas |
-|---|-------|-----------|
-| 1 | Embeddings & vector stores | similarity search, Chroma / pgvector, indexing and querying |
-| 2 | RAG pipeline | loading, chunking, hybrid search, re-ranking, citations, "not found" answers |
-| 3 | Agentic RAG | retriever as a tool, mixing retrieval with data and API tools |
-| 4 | MCP | build a Python MCP server (tools, resources), connect an agent as client |
-
-**Build: Knowledge Assistant.** Index a handful of product manuals and
-policy documents, answer with citations, and expose the order analytics
-tools through an MCP server the agent uses.
+agent (calls the Day 2 order analytics code as a tool, served over MCP), a
+reviewer and a writer, with a human approval step before the report is final.
 
 ## Day 7 — Production & Cloud
 
@@ -141,12 +147,9 @@ tools through an MCP server the agent uses.
 | 4 | Ship it | Dockerfile, health checks, environment config, GitHub Actions CI |
 | 5 | Cloud | deploy on one managed AI platform (Azure AI Foundry or AWS Bedrock), using its model hosting, search and evals |
 
-**Capstone: Store Operations Assistant.** Combine the week into one
-containerized service for an online store: answer product and policy
-questions (RAG), look up orders and stock (MCP tools), draft refunds that
-need human approval (agent + interrupts). FastAPI + agent + RAG + MCP, with an eval
-suite, tracing, guardrails and a cloud deployment. Written up in the repo
-README with an architecture diagram, design decisions and eval results.
+**Practice only.** No end-of-day capstone: these skills are applied to the
+separate capstone project (containerise it, add evals, tracing and
+guardrails, deploy it).
 
 ---
 

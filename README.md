@@ -66,8 +66,8 @@ ai-engineer-in-7-days/
 │   ├── practice/              <- p01_*.py ... p10_*.py
 │   ├── project/               <- Support Ticket Copilot skeleton + tests
 │   └── solutions/
-├── day5_agents/
-├── day6_rag_and_mcp/
+├── day5_rag/
+├── day6_agents_and_mcp/
 └── day7_production_and_cloud/
 ```
 
@@ -77,6 +77,6 @@ ai-engineer-in-7-days/
 - [ ] **Day 2 — Working with Data:** 11 practical tasks + Order Analytics CLI project
 - [ ] **Day 3 — APIs & Services:** 10 practical tasks + Trip Planner API project
 - [ ] **Day 4 — LLMs & Prompting:** 10 practical tasks + Support Ticket Copilot project
-- [ ] **Day 5 — Agents** + Research & Report Agent
-- [ ] **Day 6 — RAG & MCP** + Knowledge Assistant
-- [ ] **Day 7 — Production & Cloud** + Store Operations Assistant capstone
+- [ ] **Day 5 — RAG:** retrieval practice tasks
+- [ ] **Day 6 — Agents & MCP** + Research & Report Agent project
+- [ ] **Day 7 — Production & Cloud:** practice tasks
