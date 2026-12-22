@@ -40,26 +40,20 @@ class ShoppingCart:
     items: dict[str, CartItem] = field(default_factory=dict)
 
     def add(self, sku: str, price: float, qty: int = 1) -> None:
-        if sku in self.items:
-            self.items[sku].qty += qty
-        else:
-            self.items[sku] = CartItem(sku, price, qty)
+        raise NotImplementedError
 
     def remove(self, sku: str, qty: int = 1) -> None:
-        item = self.items[sku]  # KeyError if missing, as required
-        item.qty -= qty
-        if item.qty <= 0:
-            del self.items[sku]
+        raise NotImplementedError
 
     @property
     def total(self) -> float:
-        return round(sum(i.price * i.qty for i in self.items.values()), 2)
+        raise NotImplementedError
 
     def __len__(self) -> int:
-        return sum(i.qty for i in self.items.values())
+        raise NotImplementedError
 
     def __contains__(self, sku: str) -> bool:
-        return sku in self.items
+        raise NotImplementedError
 
 
 # --- Tests: don't edit below this line ---------------------------------------

@@ -27,29 +27,8 @@ import pytest
 
 
 def http_status_category(code: int) -> str:
-    match code:
-        case 200:
-            return "ok"
-        case 201:
-            return "created"
-        case 204:
-            return "no content"
-        case 301 | 302 | 307 | 308:  # either value
-            return "redirect"
-        case 400 | 422:  # either value
-            return "bad request"
-        case 401 | 403:  # either value
-            return "auth error"
-        case 404:
-            return "not found"
-        case 429:
-            return "rate limited"
-        case n if 400 <= n <= 499:  # type pattern + guard
-            return "client error"
-        case n if 500 <= n <= 599:
-            return "server error"
-        case _:
-            return "unknown"
+    # Write your solution here.
+    raise NotImplementedError
 
 
 # --- Tests: don't edit below this line ---------------------------------------

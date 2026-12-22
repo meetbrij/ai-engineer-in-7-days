@@ -38,91 +38,14 @@ class SignupError(Exception):
         self.errors = errors
 
 
-def parse_age(age_value):
-    if age_value is None:
-        return None
-    elif age_value is False or age_value is True:
-        return False
-    try:
-        return int(age_value)
-    except (ValueError, TypeError):
-        return False
-
-
-def validate_signup(datum: dict) -> dict:
-    errors = {}
-    data = datum.copy()
-    passwd = datum.get("password")
-    print("pw<: ", passwd)
-    plan = datum.get("plan")
-
-    data.pop("password", None)
-    print("pw>: ", passwd)
-    if plan is None:
-        data["plan"] = "free"
-    else:
-        data["plan"] = plan.lower().strip()
-
-    email = datum.get("email").strip().lower()
-    data["email"] = email
-    if not email or len(email) == 0:
-        errors["email"] = "required"
-    elif email.count("@") != 1:
-        errors["email"] = "invalid email"
-    else:
-        local_part, domain_part = email.split("@")
-        if not local_part:
-            errors["email"] = "invalid email"
-        if "." not in domain_part:
-            errors["email"] = "invalid email"
-        if domain_part.startswith(".") or domain_part.endswith("."):
-            errors["email"] = "invalid email"
-    age = parse_age(datum.get("age"))
-    # data.age = age
-    data["age"] = age
-    print("age: ", age, type(age))
-    if age is not None:
-        if age == 0:
-            errors["age"] = "required"
-            print("age is zero")
-        elif age <= 12 or age >= 121:
-            errors["age"] = "must be between 13 and 120"
-            print("age not in range")
-        if isinstance(age, bool):
-            errors["age"] = "must be a whole number"
-    else:
-        errors["age"] = "required"
-
-    if passwd is None:
-        errors["password"] = "required"
-        print("password is none")
-    elif len(passwd) < 8:
-        errors["password"] = "too short"
-        print("password is short")
-    else:
-        has_alpha = any(char.isalpha() for char in passwd)
-        has_numeric = any(char.isdigit() for char in passwd)
-        has_both = has_alpha and has_numeric
-        if not has_both:
-            errors["password"] = "needs a letter and a digit"
-            # print("password is not alnum")
-        # print("password is out of scope;", passwd)
-        # print("abcdefgh".isalnum(), "abcdef21".isalnum(), "3423243421".isalnum())
-    if plan is not None:
-        if plan.strip().lower() not in {"free", "pro", "team"}:
-            errors["plan"] = "unknown plan"
-    if errors:
-        raise SignupError(errors)
-
-    print("in validate signup: ", data)
-    return data
+def validate_signup(data: dict) -> dict:
+    # Write your solution here.
+    raise NotImplementedError
 
 
 # --- Tests: don't edit below this line ---------------------------------------
 
 VALID = {"email": " Asha@Example.COM ", "password": "s3cretpass", "age": "29"}
-
-print(validate_signup(VALID))
 
 
 def test_valid_signup_is_cleaned():

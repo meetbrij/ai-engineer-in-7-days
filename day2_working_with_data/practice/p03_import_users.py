@@ -28,42 +28,17 @@ Run the tests:
 """
 
 import logging
-import sys
 from datetime import date
 
 logger = logging.getLogger("importer")
 
 
-def _problem(row: dict[str, str]) -> str | None:
-    if not row.get("user_id", "").strip():
-        return "missing user_id"
-    if "@" not in row.get("email", ""):
-        return "invalid email"
-    try:
-        date.fromisoformat(row.get("signup_date", "").strip())
-    except ValueError:
-        return "invalid signup_date"
-    return None
-
-
 def import_users(rows: list[dict[str, str]]) -> tuple[list[dict], int]:
-    users, skipped = [], 0
-    for n, row in enumerate(rows, start=1):
-        if reason := _problem(row):
-            logger.warning("row %d skipped: %s", n, reason)
-            skipped += 1
-            continue
-        print("appending row ", n)
-        users.append(
-            {
-                "user_id": row["user_id"].strip(),
-                "email": row["email"].strip().lower(),
-                "signup_date": date.fromisoformat(row["signup_date"].strip()),
-            }
-        )
-    logger.info("imported %d users, skipped %d", len(users), skipped)
-    return users, skipped
+    # Write your solution here.
+    raise NotImplementedError
 
+
+# --- Tests: don't edit below this line ---------------------------------------
 
 ROWS = [
     {"user_id": "u1", "email": "Asha@X.com ", "signup_date": "2026-01-05"},
@@ -73,12 +48,6 @@ ROWS = [
     {"user_id": " u5", "email": "farah@x.com", "signup_date": "2026-02-29"},
     {"user_id": "u6", "email": "li@x.com", "signup_date": " 2026-03-01 "},
 ]
-
-users, skipped = import_users(ROWS)
-print(users, skipped)
-
-
-# --- Tests: don't edit below this line ---------------------------------------
 
 
 def test_good_rows_are_cleaned(caplog):

@@ -29,52 +29,15 @@ from decimal import Decimal, InvalidOperation
 
 import pytest
 
-SYMBOLS = "$€£₹"
-
 
 class InvalidAmountError(ValueError):
     """Raised when text can't be parsed as a money amount."""
 
 
 def parse_money(text: str) -> Decimal:
-    print("text: ", text)
-    cleaned = text.strip()
-    if not cleaned:
-        raise InvalidAmountError("empty amount")
+    # Write your solution here.
+    raise NotImplementedError
 
-    negative = cleaned.startswith("(") and cleaned.endswith(")")
-    if negative:
-        print("encountered negative")
-        cleaned = cleaned[1:-1].strip()
-
-    if cleaned[:1] in SYMBOLS:
-        print("encountered symbols like € £ ₹")
-        cleaned = cleaned[1:].strip()
-    elif len(cleaned) > 4 and cleaned[:3].isalpha() and cleaned[3] == " ":
-        print("encountered INR, EUR, USD kinda value")
-        cleaned = cleaned[4:].strip()
-
-    cleaned = cleaned.replace(",", "")
-    print("cleaned: ", cleaned)
-    try:
-        value = Decimal(cleaned)
-    except InvalidOperation as exc:
-        raise InvalidAmountError(f"not a valid amount: {text!r}") from exc
-    if negative:
-        value = -value
-    print("value: ", value.quantize(Decimal("0.01")))
-    return value.quantize(Decimal("0.01"))
-    # raise NotImplementedError
-
-
-parse_money("1,299.50")
-parse_money("  $ 42 ")
-parse_money("€7.5")
-parse_money("INR 1,00,000")
-parse_money("-15.5")
-parse_money("(250.00)")
-parse_money("($ 1,000)")
-(parse_money("0.005"),)  # Decimal rounds half to even by default
 
 # --- Tests: don't edit below this line ---------------------------------------
 

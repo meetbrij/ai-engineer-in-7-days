@@ -19,22 +19,9 @@ Run the tests:
 
 
 def fib(n: int) -> int:
-    a, b = 0, 1
-    for _ in range(n):
-        temp = a
-        a = b
-        b = temp + b
-        # a, b = b, a + b # same as above but without temp
-        print(f"looping for i: {_} a: {a} b: {b}")
-    print(f"outside loop a: {a}")
-    return a
+    # Write your solution here.
+    raise NotImplementedError
 
-
-fib(0)
-fib(1)
-fib(2)
-fib(3)
-fib(7)
 
 # --- Tests: don't edit below this line ---------------------------------------
 
@@ -48,5 +35,5 @@ def test_small():
     assert [fib(i) for i in range(10)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 
 
-# def test_large_needs_a_loop_not_naive_recursion():
-#     assert fib(90) == 2880067194370816120
+def test_large_needs_a_loop_not_naive_recursion():
+    assert fib(90) == 2880067194370816120

@@ -9,14 +9,14 @@ No notebooks. Everything is plain `.py` files run with
 
 ## How each day works
 
-Every day has the same three parts:
+Every day has the same parts:
 
 | Part | Where | What you do |
 |------|-------|-------------|
 | **Learn** | `dayN_*/README.md` | Read the theory. Copy the *Try it* snippets into `playground/scratch.py`, predict the output, run it, then open the *Output* fold to check. |
 | **Practice** | `dayN_*/practice/` | Each file is one small problem: instructions, a function to fill in, and tests. Run its tests until they pass. |
 | **Solutions** | `dayN_*/solutions/` | Worked answers with comments. Look after a real attempt. |
-| **Project** (from Day 2) | `dayN_*/project/` | A bigger end-of-day program: stubs + an acceptance test suite. |
+| **Project** (Days 2, 3, 4, 6) | `dayN_*/project/` | A bigger end-of-day program: stubs + an acceptance test suite. Day 7 has a ready-made reference `service/` to read and run instead. |
 
 ```bash
 uv run playground/scratch.py                                  # run a snippet
@@ -30,11 +30,15 @@ uv run pytest day1_python_core/practice                       # test the whole d
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh    # install uv (once)
-uv sync                                            # create .venv with ruff + pytest
+uv sync                                            # create .venv with every dependency
 mkdir -p playground
 ```
 
 Then open [day1_python_core/README.md](day1_python_core/README.md).
+
+From Day 4 on, the snippets and tests use a fake model, so nothing needs a
+network or an API key. To try a real model, install
+[Ollama](https://ollama.com) (each day's README says which model to pull).
 
 ## Layout
 
@@ -84,13 +88,3 @@ ai-engineer-in-7-days/
     ├── service/               <- reference service: FastAPI, Docker, Compose, CI
     └── solutions/
 ```
-
-## Progress
-
-- [ ] **Day 1 — Python Core:** 22 LeetCode-style problems
-- [ ] **Day 2 — Working with Data:** 11 practical tasks + Order Analytics CLI project
-- [ ] **Day 3 — APIs & Services:** 10 practical tasks + Trip Planner API project
-- [ ] **Day 4 — LLMs & Prompting:** 10 practical tasks + Support Ticket Copilot project
-- [ ] **Day 5 — RAG:** 9 practical tasks (no project)
-- [ ] **Day 6 — Agents & MCP:** 10 practical tasks + Research & Report Agent project
-- [ ] **Day 7 — Production & Cloud:** 11 practical tasks + a reference service

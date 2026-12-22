@@ -20,55 +20,10 @@ Run the tests:
     uv run pytest day1_python_core/practice/p08_count_primes.py
 """
 
-import math
-
-
-def check_if_prime(n):
-    if n <= 1:
-        return False
-    if n == 2:
-        return True
-    if n % 2 == 0:
-        return False
-
-    # math.isqrt(n) returns a perfect integer directly!
-    limit = math.isqrt(n) + 1
-    print(f"sqrt of {n} is {math.isqrt(n)} and limit {limit}")
-
-    for i in range(3, limit, 2):
-        print(f"n,i is {n, i} and n mod i is {n % i}")
-        if n % i == 0:
-            print("returning false")
-            return False
-    print("returning true")
-    return True
-
-
-# check_if_prime(9)
-# check_if_prime(87)
-# check_if_prime(89)
-
 
 def count_primes(n: int) -> int:
-    # Sieve of Eratosthenes: O(n log log n).
-    if n < 3:
-        return 0
-    is_prime = [True] * n
-    is_prime[0] = is_prime[1] = False
-    print(f"is_prime all true: {is_prime}")
-    for p in range(2, math.isqrt(n) + 1):
-        if is_prime[p]:
-            print(f"p is: {p} and p x p is {p * p}")
-            for multiple in range(p * p, n, p):  # smaller multiples already done
-                print(f"mutliple is {multiple}")
-                is_prime[multiple] = False
-            print(f"is_prime: {is_prime}")
-    # print(f"is_prime: {is_prime}")
-    print(f"prime nums are: {[num for num, prime in enumerate(is_prime) if prime]}")
-    return sum(is_prime)  # True counts as 1
-
-
-print(f"sum is {count_primes(29)}")
+    # Write your solution here.
+    raise NotImplementedError
 
 
 # --- Tests: don't edit below this line ---------------------------------------

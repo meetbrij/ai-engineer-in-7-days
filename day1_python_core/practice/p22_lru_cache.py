@@ -30,66 +30,15 @@ Run the tests:
 """
 
 
-class Node:
-    def __init__(self, key: int, val: int):
-        self.key = key
-        self.val = val
-        self.prev = None
-        self.next = None
-
-
 class LRUCache:
-    def __init__(self, capacity: int):
-        self.capacity = capacity
-        self.cache = {}  # Maps key -> Node
-
-        # Initialize dummy boundary nodes
-        self.head = Node(0, 0)
-        self.tail = Node(0, 0)
-        self.head.next = self.tail
-        self.tail.prev = self.head
-
-    # Helper 1: Insert a node right at the front (Head = Most Recent)
-    def _add(self, node: Node) -> None:
-        nxt = self.head.next
-
-        self.head.next = node
-        node.prev = self.head
-        node.next = nxt
-        nxt.prev = node
-
-    # Helper 2: Unlink a node from its neighbors completely
-    def _remove(self, node: Node) -> None:
-        prev_node = node.prev
-        nxt_node = node.next
-
-        prev_node.next = nxt_node
-        nxt_node.prev = prev_node
+    def __init__(self, capacity: int) -> None:
+        raise NotImplementedError
 
     def get(self, key: int) -> int:
-        if key in self.cache:
-            node = self.cache[key]
-            # Since it was accessed, move it to the front
-            self._remove(node)
-            self._add(node)
-            return node.val
-        return -1
+        raise NotImplementedError
 
     def put(self, key: int, value: int) -> None:
-        # If key already exists, delete the old node version
-        if key in self.cache:
-            self._remove(self.cache[key])
-
-        # Create the new node and place it at the front
-        new_node = Node(key, value)
-        self._add(new_node)
-        self.cache[key] = new_node
-
-        # If we exceeded capacity, evict the oldest node (at the Tail)
-        if len(self.cache) > self.capacity:
-            lru_node = self.tail.prev
-            self._remove(lru_node)
-            del self.cache[lru_node.key]  # Delete from hash map
+        raise NotImplementedError
 
 
 # --- Tests: don't edit below this line ---------------------------------------
