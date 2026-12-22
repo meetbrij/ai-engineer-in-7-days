@@ -157,11 +157,20 @@ published. LangGraph wires it together with a checkpointer and an interrupt.
 | 2 | Observability & cost | structured logs, tracing (OpenTelemetry, Langfuse / LangSmith), latency and token cost |
 | 3 | Security & guardrails | prompt injection defences, PII masking, least-privilege tools, secret handling |
 | 4 | Ship it | Dockerfile, health checks, environment config, GitHub Actions CI |
-| 5 | Cloud | deploy on one managed AI platform (Azure AI Foundry or AWS Bedrock), using its model hosting, search and evals |
+| 5 | Cloud | managed AI platforms (Amazon Bedrock, Microsoft Foundry, Vertex AI): model hosting, search, guardrails, evals; a first container deployment |
 
-**Practice only.** No end-of-day capstone: these skills are applied to the
-separate capstone project (containerise it, add evals, tracing and
-guardrails, deploy it).
+**Practice:** 11 tasks (an LLM judge with a rubric, judge agreement with
+Cohen's kappa, a regression gate, RAG context and citation metrics, JSON
+logging, OpenTelemetry tracing, a cost and latency report, PII redaction, a
+rate limiter with token budgets, a circuit breaker and cache, health and
+readiness endpoints).
+
+**Reference service** (not a project to build): a FastAPI endpoint with
+JSON logs, PII redaction, rate limits, health checks, a multi-stage
+Dockerfile, a Compose file with Ollama and a GitHub Actions workflow.
+
+No end-of-day capstone: these skills are applied to the separate capstone
+project (containerise it, add evals, tracing and guardrails, deploy it).
 
 ---
 

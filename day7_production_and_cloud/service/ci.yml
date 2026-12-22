@@ -1,0 +1,32 @@
+# GitHub Actions workflow for a repo that contains this service at its root.
+# Copy it to .github/workflows/ci.yml in that repo.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q
+      # The eval gate (README section 3). It needs a model, so it reads an
+      # API key from the repository's secrets:
+      # - run: uv run python evals/run.py --min-score 0.85
+      #   env:
+      #     SERVICE_API_KEY: ${{ secrets.SERVICE_API_KEY }}
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t support-service:${{ github.sha }} .
+      # Deploying would follow: log in to your cloud's registry, push the
+      # image, and update the service (ideally staging first).

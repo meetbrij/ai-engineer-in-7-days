@@ -1,0 +1,11 @@
+[project]
+name = "support-service"
+version = "1.0.0"
+description = "Reference service for Day 7: a production-style LLM endpoint"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.162.2",
+    "openai>=3.49.0",
+    "pydantic-settings>=2.16.2",
+    "uvicorn>=0.54.0",
+]

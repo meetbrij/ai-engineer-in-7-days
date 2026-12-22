@@ -1,0 +1,46 @@
+# The service plus a local model, all in containers:
+#     docker compose up --build
+# The first start downloads the Ollama image and the model (a few minutes).
+#
+# On a Mac, containers can't use the GPU, so the model is slow in Docker.
+# To use the Ollama app running natively on your Mac instead, delete the
+# `ollama` and `ollama-pull` services and set
+#     SERVICE_BASE_URL: http://host.docker.internal:11434/v1
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SERVICE_BASE_URL: http://ollama:11434/v1
+      SERVICE_MODEL: llama3.2:3b
+      SERVICE_LOG_LEVEL: INFO
+      # secrets come from your shell or a git-ignored .env file, never this file:
+      SERVICE_API_KEY: ${SERVICE_API_KEY:-ollama}
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama   # keep downloaded models between runs
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama-pull:                       # one-off job: download the model, then exit
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "llama3.2:3b"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama-models:

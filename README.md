@@ -79,6 +79,10 @@ ai-engineer-in-7-days/
 │   ├── project/               <- Research & Report Agent skeleton + tests
 │   └── solutions/
 └── day7_production_and_cloud/
+    ├── README.md
+    ├── practice/              <- p01_*.py ... p11_*.py
+    ├── service/               <- reference service: FastAPI, Docker, Compose, CI
+    └── solutions/
 ```
 
 ## Progress
@@ -89,4 +93,4 @@ ai-engineer-in-7-days/
 - [ ] **Day 4 — LLMs & Prompting:** 10 practical tasks + Support Ticket Copilot project
 - [ ] **Day 5 — RAG:** 9 practical tasks (no project)
 - [ ] **Day 6 — Agents & MCP:** 10 practical tasks + Research & Report Agent project
-- [ ] **Day 7 — Production & Cloud:** practice tasks
+- [ ] **Day 7 — Production & Cloud:** 11 practical tasks + a reference service

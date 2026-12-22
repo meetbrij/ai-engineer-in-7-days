@@ -12,6 +12,7 @@ dependencies = [
     "matplotlib>=3.11.2",
     "mcp>=2.4.0",
     "openai>=3.49.0",
+    "opentelemetry-sdk>=1.45.2",
     "pandas>=3.1.1",
     "pydantic>=2.14.3",
     "pydantic-settings>=2.16.2",
@@ -36,7 +37,7 @@ target-version = "py312"
 select = ["E", "W", "F", "I", "N", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["order_analytics", "trip_planner", "copilot", "report_agent"]
+known-first-party = ["order_analytics", "trip_planner", "copilot", "report_agent", "support_service"]
 
 [tool.ruff.lint.per-file-ignores]
 # Practice stubs import what you'll need before you've used it.
