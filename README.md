@@ -73,6 +73,11 @@ ai-engineer-in-7-days/
 │   ├── practice/              <- p01_*.py ... p09_*.py
 │   └── solutions/
 ├── day6_agents_and_mcp/
+│   ├── README.md
+│   ├── fake_llm.py            <- Day 5's fake plus tool calls (copy to playground/)
+│   ├── practice/              <- p01_*.py ... p10_*.py
+│   ├── project/               <- Research & Report Agent skeleton + tests
+│   └── solutions/
 └── day7_production_and_cloud/
 ```
 
@@ -83,5 +88,5 @@ ai-engineer-in-7-days/
 - [ ] **Day 3 — APIs & Services:** 10 practical tasks + Trip Planner API project
 - [ ] **Day 4 — LLMs & Prompting:** 10 practical tasks + Support Ticket Copilot project
 - [ ] **Day 5 — RAG:** 9 practical tasks (no project)
-- [ ] **Day 6 — Agents & MCP** + Research & Report Agent project
+- [ ] **Day 6 — Agents & MCP:** 10 practical tasks + Research & Report Agent project
 - [ ] **Day 7 — Production & Cloud:** practice tasks

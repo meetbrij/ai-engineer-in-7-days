@@ -136,9 +136,18 @@ and the full RAG build is the separate capstone project.
 | 6 | MCP | build a Python MCP server (tools, resources), connect an agent as client |
 | 7 | Framework landscape | rebuild one small flow in a second framework (e.g. OpenAI Agents SDK or CrewAI) and compare |
 
-**Build: Research & Report Agent.** A LangGraph supervisor with an analyst
-agent (calls the Day 2 order analytics code as a tool, served over MCP), a
-reviewer and a writer, with a human approval step before the report is final.
+**Practice:** 10 tasks (a tool schema from a function signature, a tool
+registry with validation, the agent loop, a structured-output router, an
+evaluator-optimizer loop, parallel tool calls with timeouts, an approval
+gate with budgets and an audit log, a LangGraph workflow with human
+approval, an MCP server, MCP tools in your own agent).
+
+**Project: Research & Report Agent.** An analyst agent answers a business
+question with sales-analytics tools served by your own MCP server, a writer
+drafts a short report, a reviewer checks every number against the findings
+and sends it back for revision, and a human approves before anything is
+published. LangGraph wires it together with a checkpointer and an interrupt.
+33 offline tests.
 
 ## Day 7 — Production & Cloud
 
