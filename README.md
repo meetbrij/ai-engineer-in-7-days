@@ -88,3 +88,7 @@ ai-engineer-in-7-days/
     ├── service/               <- reference service: FastAPI, Docker, Compose, CI
     └── solutions/
 ```
+
+## License
+
+[MIT](LICENSE): use it, adapt it, share it.
